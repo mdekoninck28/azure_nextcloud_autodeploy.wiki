@@ -2,7 +2,7 @@
 
 Dans le cadre de ma formation "Manager des Systèmes d'Informations option Cloud et Virtualisation", j'ai appris à manipuler des outils d'infrastructure as code afin d'automatiser le déploiement de services au sein d'un fournisseur cloud.
 
-Dans ce cas précis, j'ai utilisé Packer, Ansible, et Terraform pour déployer une instance de Nextcloud dans une VM sur Azure. Les fichiers de ce projet sont parfaitement réutilisables pour monter son propre serveur de fichiers Nextcloud.
+Dans ce cas précis, j'ai utilisé Packer, Ansible, et Terraform pour déployer une instance de Nextcloud dans une VM sur la plateforme Microsoft Azure. Les fichiers de ce projet sont parfaitement réutilisables pour monter son propre serveur de fichiers Nextcloud.
 
 ## Fonctionnement
 
@@ -14,7 +14,7 @@ Packer récupère d'abord l'image de Debian 10 sur le dépôt d'images Azure. En
 
 Ansible installe les paquets nécessaires, configure le serveur web Apache2, le SGBD MySQL, et effectue le paramétrage de Nextcloud. Une fois le provisionnement de l'image terminé, Packer stocke l'image sur Azure et exécute un script qui va indiquer le nom de l'image à Terraform.
 
-Pour terminer, Terraform créée la machine virtuelle, ainsi que les ressources requises (adresse IP, adaptateur réseau...) sur la plateforme Azure, en appliquant l'image précédemment générée par Packer. A la fin, la VM est démarrée et son adresse IP Publique s'affiche à l'écran.
+Pour terminer, Terraform créée la machine virtuelle, ainsi que les ressources requises (adresse IP, adaptateur réseau...) sur Azure, en appliquant l'image précédemment générée par Packer. A la fin, la VM est démarrée et son adresse IP Publique s'affiche à l'écran.
 
 ## Instructions d'utilisation
 
